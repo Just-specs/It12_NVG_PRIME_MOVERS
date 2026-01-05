@@ -24,8 +24,7 @@
                         <h1 class="text-3xl font-bold mb-2">{{ $driver->name }}</h1>
                         <p class="text-blue-100 mb-1">
                             <i class="fas fa-id-card mr-2"></i>License: {{ $driver->license_number }}
-                        </p>
-                        <p class="text-blue-100">
+                        </p>                        <p class="text-blue-100">
                             <i class="fas fa-phone mr-2"></i>{{ $driver->mobile }}
                         </p>
                     </div>
@@ -98,7 +97,7 @@
                             <td class="px-4 py-3">
                                 <span class="px-2 py-1 rounded-full text-xs font-semibold
                                     {{ $trip->status === 'completed' ? 'bg-green-100 text-green-800' : '' }}
-                                    {{ $trip->status === 'in-transit' ? 'bg-blue-100 text-blue-800' : '' }}
+                                    {{ $trip->status === 'in-transit' ? 'bg-gradient-to-r from-blue-500 to-indigo-600 text-white shadow-lg font-bold' : '' }}
                                     {{ $trip->status === 'scheduled' ? 'bg-gray-100 text-gray-800' : '' }}
                                     {{ $trip->status === 'cancelled' ? 'bg-red-100 text-red-800' : '' }}">
                                     {{ ucfirst($trip->status) }}
@@ -152,3 +151,4 @@
     </div>
 </div>
 @endsection
+

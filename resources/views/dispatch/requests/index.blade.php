@@ -368,7 +368,7 @@
 
         const statusClasses = {
             pending: ['bg-yellow-100', 'text-yellow-800'],
-            verified: ['bg-green-100', 'text-green-800'],
+            verified: ['bg-gradient-to-r', 'from-emerald-400', 'to-teal-500', 'text-white', 'shadow-md', 'font-bold'],
             assigned: ['bg-blue-100', 'text-blue-800'],
             completed: ['bg-gray-100', 'text-gray-800']
         };
@@ -450,16 +450,7 @@
             statusElement.textContent = status.replace('_', ' ');
         };
 
-        const updateAtwStatusBadge = (badgeElement, isVerified) => {
-            badgeElement.className = 'text-xs font-semibold px-2 py-1 rounded-full';
-            if (isVerified) {
-                badgeElement.classList.add('bg-green-100', 'text-green-700');
-                badgeElement.innerHTML = '<i class="fas fa-check-circle mr-1"></i> Verified';
-            } else {
-                badgeElement.classList.add('bg-yellow-100', 'text-yellow-700');
-                badgeElement.innerHTML = '<i class="fas fa-exclamation-circle mr-1"></i> Pending Verification';
-            }
-        };
+
 
         const handleViewClick = (event) => {
             const button = event.currentTarget;
@@ -470,9 +461,7 @@
             modalContactMethod.textContent = button.dataset.contactMethodLabel;
             modalContactIcon.className = `fas ${contactIcons[contactMethod] || 'fa-envelope'} mr-2`;
             modalAtw.textContent = button.dataset.atwReference;
-            const isVerified = button.dataset.atwVerified === '1';
-            updateAtwStatusBadge(modalAtwStatus, isVerified);
-            modalAtwStatusText.textContent = isVerified ? 'Verified' : 'Pending Verification';
+            
             modalContainer.textContent = `${button.dataset.containerSize} - ${button.dataset.containerType}`;
             modalPickup.textContent = button.dataset.pickup;
             modalDelivery.textContent = button.dataset.delivery;

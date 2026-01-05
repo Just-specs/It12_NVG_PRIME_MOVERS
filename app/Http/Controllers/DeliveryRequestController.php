@@ -149,6 +149,8 @@ class DeliveryRequestController extends Controller
             'delivery_location' => 'required|string',
             'container_size' => 'required|string',
             'container_type' => 'required|string',
+            'shipping_line' => 'nullable|string',
+            'shipper_name' => 'nullable|string',
             'preferred_schedule' => 'required|date|after_or_equal:today',
             'notes' => 'nullable|string',
             'auto_assign' => 'nullable|boolean',
@@ -183,6 +185,8 @@ class DeliveryRequestController extends Controller
             'preferred_schedule' => $validated['preferred_schedule'],
             'container_size' => $validated['container_size'],
             'container_type' => $validated['container_type'],
+            'shipping_line' => $request->input('shipping_line'),
+            'shipper_name' => $request->input('shipper_name'),
             'notes' => $validated['notes'] ?? '',
             'status' => 'pending',
         ]);
@@ -236,7 +240,7 @@ class DeliveryRequestController extends Controller
         
         // Authorization: Only admin and head-of-dispatch can verify
         if (!auth()->user()->canVerifyRequests()) {
-            abort(403, 'Only Admin can verify delivery requests.');
+            abort(403, 'Only Admin and Head Dispatch can verify delivery requests.');
         }
 
         $deliveryRequest->update([
@@ -258,7 +262,7 @@ class DeliveryRequestController extends Controller
         
         // Authorization: Only admin and head-of-dispatch can verify
         if (!auth()->user()->canVerifyRequests()) {
-            abort(403, 'Only Admin can verify delivery requests.');
+            abort(403, 'Only Admin and Head Dispatch can verify delivery requests.');
         }
 
         // First verify
@@ -280,7 +284,7 @@ class DeliveryRequestController extends Controller
         
         // Authorization: Only admin and head-of-dispatch can verify
         if (!auth()->user()->canVerifyRequests()) {
-            abort(403, 'Only Admin can verify and auto-assign delivery requests.');
+            abort(403, 'Only Admin and Head Dispatch can verify and auto-assign delivery requests.');
         }
 
         if (!in_array($deliveryRequest->status, ['pending', 'verified'])) {
@@ -388,10 +392,16 @@ class DeliveryRequestController extends Controller
             'client_id' => 'required|exists:clients,id',
             'contact_method' => 'required|in:mobile,email,group_chat',
             'atw_reference' => 'required|string',
+            'eir_number' => 'nullable|string',
+            'booking_number' => 'nullable|string',
+            'container_number' => 'nullable|string',
+            'seal_number' => 'nullable|string',
             'pickup_location' => 'required|string',
             'delivery_location' => 'required|string',
             'container_size' => 'required|string',
             'container_type' => 'required|string',
+            'shipping_line' => 'nullable|string',
+            'shipper_name' => 'nullable|string',
             'preferred_schedule' => 'required|date',
             'notes' => 'nullable|string'
         ]);

@@ -18,7 +18,13 @@
             @forelse($trips as $trip)
             <tr class="hover:bg-gray-50 cursor-pointer transition-colors" onclick="viewTrip({{ $trip->id }})" data-trip-id="{{ $trip->id }}">
                 <td class="px-6 py-4 whitespace-nowrap">
-                    <div class="text-sm font-medium text-gray-900">{{ $trip->deliveryRequest->client->name }}</div>
+                    <div class="text-sm font-medium text-gray-900">
+                        @if($trip->deliveryRequest && $trip->deliveryRequest->client)
+                            {{ $trip->deliveryRequest->client->name }}
+                        @else
+                            <span class="text-red-500">Client Deleted</span>
+                        @endif
+                    </div>
                 </td>
                 <td class="px-6 py-4 whitespace-nowrap">
                     <div class="text-sm font-bold text-gray-900">{{ $trip->deliveryRequest->atw_reference }}</div>
@@ -31,10 +37,22 @@
                     @endif
                 </td>
                 <td class="px-6 py-4 whitespace-nowrap">
-                    <div class="text-sm font-medium text-gray-900">{{ $trip->driver->name }}</div>
+                    <div class="text-sm font-medium text-gray-900">
+                        @if($trip->driver)
+                            {{ $trip->driver->name }}
+                        @else
+                            <span class="text-red-500">Driver Deleted</span>
+                        @endif
+                    </div>
                 </td>
                 <td class="px-6 py-4 whitespace-nowrap">
-                    <div class="text-sm font-medium text-gray-900">{{ $trip->vehicle->plate_number }}</div>
+                    <div class="text-sm font-medium text-gray-900">
+                        @if($trip->vehicle)
+                            {{ $trip->vehicle->plate_number }}
+                        @else
+                            <span class="text-red-500">Vehicle Deleted</span>
+                        @endif
+                    </div>
                 </td>
                 <td class="px-6 py-4 text-sm text-gray-600">
                     <i class="fas fa-map-marker-alt text-green-500"></i>
@@ -50,7 +68,7 @@
                 <td class="px-6 py-4 whitespace-nowrap">
                     <span class="px-3 py-1 rounded-full text-xs font-semibold
                         {{ $trip->status === 'scheduled' ? 'bg-gray-100 text-gray-800' : '' }}
-                        {{ $trip->status === 'in-transit' ? 'bg-blue-100 text-blue-800' : '' }}
+                        {{ $trip->status === 'in-transit' ? 'bg-gradient-to-r from-blue-500 to-indigo-600 text-white shadow-lg font-bold ' : '' }}
                         {{ $trip->status === 'completed' ? 'bg-green-100 text-green-800' : '' }}
                         {{ $trip->status === 'cancelled' ? 'bg-red-100 text-red-800' : '' }}">
                         {{ ucfirst(str_replace('-', ' ', $trip->status)) }}
@@ -63,7 +81,7 @@
                             <i class="fas fa-edit"></i>
                         </a>
                         @endif
-                        @if(auth()->user()->role === 'admin' && in_array($trip->status, ['scheduled', 'in-transit']))
+                        @if(in_array(auth()->user()->role, ['admin', 'head_dispatch']) && in_array($trip->status, ['scheduled', 'in-transit']))
                         <form method="POST" action="{{ route('trips.cancel', $trip) }}" class="inline">
                             @csrf
                             <button type="button" class="w-8 h-8 flex items-center justify-center bg-red-600 text-white rounded-full hover:bg-red-700 transition-colors cancel-trip-btn" title="Cancel Trip">
@@ -129,6 +147,3 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 });
 </script>
-
-
-

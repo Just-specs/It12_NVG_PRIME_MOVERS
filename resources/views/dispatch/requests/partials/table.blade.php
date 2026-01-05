@@ -21,18 +21,14 @@
                 </td>
                 <td class="px-6 py-4 whitespace-nowrap">
                     <div class="text-sm text-gray-900">{{ $request->atw_reference }}</div>
-                    @if($request->atw_verified)
-                    <span class="text-xs text-green-600"><i class="fas fa-check-circle"></i> Verified</span>
-                    @else
-                    <span class="text-xs text-yellow-600"><i class="fas fa-exclamation-circle"></i> Pending</span>
-                    @endif
+
                 </td>
                 <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-600">
                     <div>{{ $request->container_size }} {{ $request->container_type }}</div>
                 </td>
                 <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-600">
                     @if($request->shipping_line)
-                    <div class="text-blue-600"><i class="fas fa-ship"></i> {{ $request->shipping_line }}</div>
+                    <div class="text-black"><i class="fas fa-ship"></i> {{ $request->shipping_line }}</div>
                     @else
                     <span class="text-gray-400">-</span>
                     @endif
@@ -51,7 +47,7 @@
                 <td class="px-6 py-4 whitespace-nowrap">
                     <span class="px-3 py-1 rounded-full text-xs font-semibold
                         {{ $request->status === 'pending' ? 'bg-yellow-100 text-yellow-800' : '' }}
-                        {{ $request->status === 'verified' ? 'bg-blue-100 text-blue-800' : '' }}
+                        {{ $request->status === 'verified' ? 'bg-gradient-to-r from-emerald-400 to-teal-500 text-white shadow-lg font-bold' : '' }}
                         {{ $request->status === 'assigned' ? 'bg-purple-100 text-purple-800' : '' }}
                         {{ $request->status === 'completed' ? 'bg-green-100 text-green-800' : '' }}
                         {{ $request->status === 'cancelled' ? 'bg-red-100 text-red-800' : '' }}">
@@ -70,7 +66,7 @@
                             <i class="fas fa-edit"></i>
                         </a>
                         @endif
-                        @if(auth()->user()->role === 'admin')
+                        @if(auth()->user()->role === 'admin' || auth()->user()->role === 'head_dispatch')
                         <form method="POST" action="{{ route('requests.destroy', $request) }}" class="inline" onsubmit="return confirm('Are you sure you want to delete this request?');">
                             @csrf
                             @method('DELETE')

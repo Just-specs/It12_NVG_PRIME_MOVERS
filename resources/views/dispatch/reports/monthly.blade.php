@@ -152,7 +152,7 @@
                                 @php
                                 $statusColors = [
                                 'scheduled' => 'bg-blue-100 text-blue-800',
-                                'in-transit' => 'bg-yellow-100 text-yellow-800',
+                                'in-transit' => 'bg-gradient-to-r from-blue-500 to-indigo-600 text-white shadow-md font-bold',
                                 'completed' => 'bg-green-100 text-green-800',
                                 'cancelled' => 'bg-red-100 text-red-800',
                                 ];

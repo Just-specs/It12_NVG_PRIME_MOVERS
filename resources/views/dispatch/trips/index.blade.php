@@ -424,7 +424,7 @@
 
         const statusClasses = {
             scheduled: ['bg-gray-100', 'text-gray-800'],
-            'in-transit': ['bg-blue-100', 'text-blue-800'],
+            'in-transit': ['bg-gradient-to-r', 'from-blue-500', 'to-indigo-600', 'text-white', 'shadow-lg', 'font-bold', ''],
             completed: ['bg-green-100', 'text-green-800'],
             cancelled: ['bg-red-100', 'text-red-800']
         };

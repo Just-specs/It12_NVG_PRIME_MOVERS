@@ -181,7 +181,7 @@
                         <td class="px-6 py-4 whitespace-nowrap">
                             <span class="px-3 py-1 text-xs font-semibold rounded-full
                                         {{ $trip->status === 'completed' ? 'bg-green-100 text-green-800' : 
-                                           ($trip->status === 'in-transit' ? 'bg-blue-100 text-blue-800' : 
+                                           ($trip->status === 'in-transit' ? 'bg-gradient-to-r from-blue-500 to-indigo-600 text-white shadow-md font-bold' : 
                                            ($trip->status === 'cancelled' ? 'bg-red-100 text-red-800' : 'bg-gray-100 text-gray-800')) }}">
                                 {{ ucfirst($trip->status) }}
                             </span>
