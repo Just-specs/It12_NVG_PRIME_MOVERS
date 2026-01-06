@@ -1,15 +1,14 @@
-﻿# Render Blueprint for NVG Prime Dispatch System
-# This file helps with one-click deployment
+﻿# Render Blueprint - Minimal Configuration
+# Let Nixpacks handle the build/start commands
 
 services:
   - type: web
     name: nvg-prime-dispatch
-    runtime: docker
+    runtime: nixpacks
     plan: free
     branch: main
     healthCheckPath: /
-    buildCommand: npm install && npm run build
-    startCommand: php artisan config:cache && php artisan route:cache && php artisan migrate --force && php artisan serve --host=0.0.0.0 --port=\$PORT
+    # buildCommand and startCommand are defined in nixpacks.toml
     envVars:
       - key: APP_NAME
         value: NVG Prime Dispatch
@@ -31,10 +30,3 @@ services:
         value: mysql
       - key: DB_PORT
         value: 3306
-      # Add these manually in Render dashboard:
-      # - APP_KEY (generate with: php artisan key:generate --show)
-      # - APP_URL (your render URL)
-      # - DB_HOST (from Railway)
-      # - DB_DATABASE (from Railway)
-      # - DB_USERNAME (from Railway)
-      # - DB_PASSWORD (from Railway)
