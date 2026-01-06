@@ -1,0 +1,37 @@
+2026-01-06T00:31:01.444725853Z ==> It looks like we don't have access to your repo, but we'll try to clone it anyway.
+2026-01-06T00:31:01.444775734Z ==> Cloning from https://github.com/Just-specs/It12_NVG_PRIME_MOVERS
+2026-01-06T00:31:02.090788705Z ==> Checking out commit 256d977529dc5bc34ae03a7505c4b87e29372c12 in branch main
+2026-01-06T00:31:04.474062298Z ==> Using Node.js version 22.16.0 (default)
+2026-01-06T00:31:04.501681012Z ==> Docs on specifying a Node.js version: https://render.com/docs/node-version
+2026-01-06T00:31:06.81224632Z ==> Running build command 'npm install; npm run build'...
+2026-01-06T00:31:09.255140223Z 
+2026-01-06T00:31:09.255167913Z added 87 packages, and audited 88 packages in 2s
+2026-01-06T00:31:09.255177913Z 
+2026-01-06T00:31:09.255180983Z 22 packages are looking for funding
+2026-01-06T00:31:09.255209704Z   run `npm fund` for details
+2026-01-06T00:31:09.25612507Z 
+2026-01-06T00:31:09.25613926Z found 0 vulnerabilities
+2026-01-06T00:31:09.524544892Z 
+2026-01-06T00:31:09.524566213Z > build
+2026-01-06T00:31:09.524570613Z > vite build
+2026-01-06T00:31:09.524574093Z 
+2026-01-06T00:31:09.905061861Z vite v7.2.2 building client environment for production...
+2026-01-06T00:31:09.979260639Z transforming...
+2026-01-06T00:31:10.953693443Z ✓ 57 modules transformed.
+2026-01-06T00:31:11.096762373Z rendering chunks...
+2026-01-06T00:31:11.18100203Z computing gzip size...
+2026-01-06T00:31:11.221649028Z public/build/manifest.json              0.33 kB │ gzip:  0.17 kB
+2026-01-06T00:31:11.221668638Z public/build/assets/app-BpHW7y7A.css   72.33 kB │ gzip: 13.57 kB
+2026-01-06T00:31:11.221672798Z public/build/assets/app-4-iAQeJo.js   243.21 kB │ gzip: 85.06 kB
+2026-01-06T00:31:11.221676488Z ✓ built in 1.22s
+2026-01-06T00:31:18.504345392Z ==> Uploading build...
+2026-01-06T00:31:23.884209145Z ==> Uploaded in 4.2s. Compression took 1.2s
+2026-01-06T00:31:23.901500785Z ==> Build successful 🎉
+2026-01-06T00:31:27.959536408Z ==> Setting WEB_CONCURRENCY=1 by default, based on available CPUs in the instance
+2026-01-06T00:31:27.975217737Z ==> Deploying...
+2026-01-06T00:31:43.33257049Z ==> Running 'docker'
+2026-01-06T00:31:43.424442147Z bash: line 1: docker: command not found
+2026-01-06T00:31:46.274709319Z ==> Exited with status 127
+2026-01-06T00:31:46.289694624Z ==> Common ways to troubleshoot your deploy: https://render.com/docs/troubleshooting-deploys
+2026-01-06T00:31:49.595392062Z ==> Running 'docker'
+2026-01-06T00:31:49.602388814Z bash: line 1: docker: command not found

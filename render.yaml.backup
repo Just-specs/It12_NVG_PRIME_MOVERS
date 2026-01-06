@@ -1,0 +1,38 @@
+# Render Blueprint for NVG Prime Dispatch System
+# This file helps with one-click deployment
+
+services:
+  - type: web
+    name: nvg-prime-dispatch
+    runtime: docker
+    plan: free
+    branch: main
+    healthCheckPath: /
+    envVars:
+      - key: APP_NAME
+        value: NVG Prime Dispatch
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: false
+      - key: LOG_LEVEL
+        value: error
+      - key: SESSION_DRIVER
+        value: database
+      - key: SESSION_SECURE_COOKIE
+        value: true
+      - key: CACHE_STORE
+        value: database
+      - key: QUEUE_CONNECTION
+        value: database
+      - key: DB_CONNECTION
+        value: mysql
+      - key: DB_PORT
+        value: 3306
+      # Add these manually in Render dashboard:
+      # - APP_KEY (generate with: php artisan key:generate --show)
+      # - APP_URL (your render URL)
+      # - DB_HOST (from Railway)
+      # - DB_DATABASE (from Railway)
+      # - DB_USERNAME (from Railway)
+      # - DB_PASSWORD (from Railway)
