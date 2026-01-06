@@ -1,13 +1,15 @@
-# Render Blueprint for NVG Prime Dispatch System
+﻿# Render Blueprint for NVG Prime Dispatch System
 # This file helps with one-click deployment
 
 services:
   - type: web
     name: nvg-prime-dispatch
-    runtime: docker
+    runtime: nixpacks
     plan: free
     branch: main
     healthCheckPath: /
+    buildCommand: npm install && npm run build
+    startCommand: php artisan config:cache && php artisan route:cache && php artisan migrate --force && php artisan serve --host=0.0.0.0 --port=\$PORT
     envVars:
       - key: APP_NAME
         value: NVG Prime Dispatch
